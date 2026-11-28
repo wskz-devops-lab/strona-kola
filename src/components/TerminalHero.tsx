@@ -83,6 +83,7 @@ function runCommand(raw: string): Line[] {
     case 'whoami':
       return [
         { kind: 'ok', text: `Opiekun koła: ${CONTACT.supervisor}` },
+        { kind: 'out', text: `  Formularz zapisowy: ${CONTACT.formUrl}` },
         { kind: 'out', text: `  E-mail 1: ${CONTACT.emails[0]}` },
         { kind: 'out', text: `  E-mail 2: ${CONTACT.emails[1]}` },
         { kind: 'sys', text: 'Przejdź do sekcji [DOŁĄCZ DO KOŁA] na dole strony, aby wypełnić formularz WSKZ ↓' },

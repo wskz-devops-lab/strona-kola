@@ -642,9 +642,8 @@ export const TELEMETRY = [
 // --- Kontakt i Formularz Zapisowy ---
 export const CONTACT = {
   emails: ['nauczanie@pm.me', 'przemyslaw.zarnecki@wskz.pl'],
-  // TODO: Po uruchomieniu skryptu Google Apps Script na koncie WSKZ wklej tutaj wygenerowany link Google Forms:
-  formUrl: '#formularz-wskz-placeholder',
-  formIsPlaceholder: true,
+  formUrl: 'https://forms.gle/5nTFwo6vqtw9uBt88',
+  formIsPlaceholder: false,
   materialsSiteUrl: 'https://wskz-devops-lab.github.io/materialy-dydaktyczne/',
   materialsUrl: 'https://github.com/wskz-devops-lab/materialy-dydaktyczne',
   githubOrg: 'https://github.com/wskz-devops-lab',
