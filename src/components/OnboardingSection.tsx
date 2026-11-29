@@ -107,7 +107,7 @@ export default function OnboardingSection() {
                 <div className="p-3.5 rounded-lg border border-edge bg-surface/60">
                   <p className="font-mono text-[11px] text-violet font-semibold">3. NARZĘDZIA</p>
                   <p className="mt-1 text-xs text-ink-soft">
-                    Bieżące pytania w wątkach na <strong className="text-ink">Zulipie</strong>, kod na GitHubie i Codebergu.
+                    Bieżące pytania i spotkania w <strong className="text-ink">Zulipie</strong>, kod w organizacji <strong className="text-ink">GitHub</strong>.
                   </p>
                 </div>
               </div>

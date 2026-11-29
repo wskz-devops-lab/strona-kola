@@ -63,16 +63,16 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 3,
-    title: 'Automatyczny build po zmianach w repozytorium',
+    title: 'Automatyczny build po zmianach w repozytorium (CI/CD & DevSecOps)',
     category: 'infra',
     difficulty: 'średni',
-    status: 'rekrutacja',
+    status: 'w realizacji',
     description:
-      'Produkcyjny pipeline CI/CD: serwer wykrywa zmianę w repo, pobiera kod, wykonuje build, uruchamia testy, robi backup poprzedniej wersji i wysyła powiadomienie o wyniku z możliwością rollbacku.',
-    tech: ['Git', 'Codeberg / GitHub', 'webhooki', 'CI/CD Actions', 'Ansible', 'Zulip'],
-    outcome: 'Pokaz pełnej drogi od commita do wdrożenia z backupem i rollbackiem.',
+      'Produkcyjny pipeline CI/CD i DevSecOps: testy (Pytest, Ruff, Semgrep AST, Gitleaks, Trivy, OWASP ZAP) na gałęzi dev bez duplikacji, budowa obrazów Distroless na main, wdrożenie po SSH z auto-rollbackiem i raportami na Zulipie (demo-cicd-actions).',
+    tech: ['GitHub Actions', 'DevSecOps', 'Semgrep / Trivy', 'Distroless', 'Ansible', 'Zulip'],
+    outcome: 'Pokaz pełnej drogi dev → main z bramkami bezpieczeństwa, SBOM i rollbackiem.',
     docPath: 'projekty/projekt-03-cicd/',
-    tracks: ['containers-auto'],
+    tracks: ['containers-auto', 'cyber-net'],
     levels: ['intermediate', 'advanced'],
   },
   {
@@ -343,8 +343,8 @@ export const STARTER_CHECKLIST: StarterItem[] = [
   },
   {
     id: 'accounts',
-    title: 'Zgłoszenie w formularzu i dołączenie do Zulipa koła',
-    detail: 'Bieżąca komunikacja techniczna toczy się w wątkach na Zulipie, a kod projektów trzymamy na Codebergu i GitHubie.',
+    title: 'Zgłoszenie w formularzu i dołączenie do Zulipa oraz organizacji GitHub',
+    detail: 'Bieżąca komunikacja techniczna i spotkania wideo toczą się w wątkach na Zulipie, a kod projektów trzymamy w organizacji wskz-devops-lab na GitHubie.',
     category: 'komunikacja',
   },
 ];

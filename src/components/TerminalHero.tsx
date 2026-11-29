@@ -47,7 +47,7 @@ function runCommand(raw: string): Line[] {
         { kind: 'ok', text: '● Spotkania główne: zdalnie, orientacyjnie w poniedziałki po godz. 19:00' },
         { kind: 'out', text: '  Częstotliwość: ok. 2 spotkania w miesiącu (ustalane indywidualnie na każdy miesiąc)' },
         { kind: 'out', text: '  Konsultacje projektowe: środy (zapisy w kalendarzu online)' },
-        { kind: 'out', text: '  Komunikacja bieżąca: Zulip (wątki tematyczne) + repozytoria GitHub / Codeberg' },
+        { kind: 'out', text: '  Komunikacja bieżąca: Zulip (wątki + spotkania online) + GitHub (wskz-devops-lab)' },
       ];
     case 'projects': {
       const lines: Line[] = [
