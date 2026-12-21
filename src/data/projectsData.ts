@@ -133,14 +133,14 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 8,
-    title: 'Lokalny klaster Kubernetes i wdrożenie usługi',
+    title: 'Klaster Kubernetes (K3s / k3d) i Deklaratywny GitOps z Ekosystemem Argo',
     category: 'infra',
     difficulty: 'średni / zaawansowany',
-    status: 'rekrutacja',
+    status: 'w realizacji',
     description:
-      'Uruchomienie prostego klastra i wdrożenie usług: deploymenty, service, ingress, konfiguracja YAML. Cel aspiracyjny dla wielu uczestników — dochodzimy do niego po opanowaniu Dockera.',
-    tech: ['Kubernetes', 'k3s', 'kind', 'minikube', 'kubectl', 'YAML', 'ArgoCD', 'GitOps'],
-    outcome: 'Działające wdrożenie, wyjaśnienie roli zasobów i demo aktualizacji bez przestoju.',
+      '3-węzłowy klaster K3s lub k3d (w 15 sekund na laptopie) i pełny ekosystem CNCF Argo: Argo CD (Self-Healing, App of Apps, Helm/OCI, Traefik Ingress), Argo Rollouts (Canary), Argo Workflows i Argo Events.',
+    tech: ['k3d / K3s', 'Argo CD', 'Helm / OCI', 'GitOps', 'Traefik Ingress', 'Argo Rollouts', 'Sealed Secrets'],
+    outcome: 'Live demo 3 eksperymentów GitOps (skalowanie, sabotaż + Self-Healing, git revert) i wdrożenia Helm.',
     docPath: 'projekty/projekt-08-klaster-k8s-k3s-gitops/',
     tracks: ['containers-auto', 'cloud-virt'],
     levels: ['intermediate', 'advanced'],
@@ -240,14 +240,14 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 16,
-    title: 'Laboratorium bezpieczeństwa — analiza ruchu, honeypot i Red Teaming',
+    title: 'Audyt Bezpieczeństwa, Red Teaming i SecOps AI Agent v2',
     category: 'ai-cyber',
     difficulty: 'podstawowy → zaawansowany',
     status: 'gotowe demo',
     description:
-      'Izolowana piaskownica do obserwacji ruchu sieciowego, pułapka honeypot (Cowrie) oraz zautomatyzowany skrypt audytujący 5 filarów bezpieczeństwa klastra wirtualizacji.',
-    tech: ['Python RedTeam', 'Wireshark', 'Suricata', 'Cowrie', 'LXC namespaces', 'cgroups v2'],
-    outcome: 'Pełny raport audytu bezpieczeństwa i analiza przechwyconych prób włamań.',
+      'Platforma SecOps AI Agent v2 (konsola TUI Textual, zawór bezpieczeństwa PolicyEngine, kaskada narzędzi Kali Web/Enterprise, mapowanie NIS2/OWASP/CIS/ISO/PCI-DSS, lokalny LLM) oraz audyt 5 filarów izolacji Proxmox VE.',
+    tech: ['SecOps AI v2', 'Textual TUI', 'PolicyEngine', 'Kali / Nuclei', 'NIS2 / OWASP', 'Ollama LLM', 'cgroups v2'],
+    outcome: 'Raport HTML/MD/Diff z mapowaniem NIS2/MITRE ATT&CK oraz zweryfikowany plan naprawczy.',
     docPath: 'projekty/projekt-16-red-teaming-i-audyt-bezpieczenstwa/',
     tracks: ['cyber-net'],
     levels: ['beginner', 'intermediate', 'advanced'],
@@ -294,13 +294,27 @@ export const ENGINEERING_GUIDES: EngineeringGuide[] = [
   },
   {
     code: 'GUIDE-05',
-    title: 'Bezpieczeństwo Wirtualizacji i Red Teaming',
-    subtitle: 'Zapobieganie ucieczkom z kontenerów, izolacja gniazd Docker/LXD, cgroups v2 i higiena RODO.',
-    tags: ['Red Teaming', 'User Namespaces', 'Hardening'],
+    title: 'Bezpieczeństwo Wirtualizacji, Red Teaming i SecOps AI v2',
+    subtitle: '5 filarów izolacji hiperwizora oraz platforma SecOps AI Agent v2: PolicyEngine, kaskada Kali Web/Enterprise i zgodność NIS2/OWASP.',
+    tags: ['SecOps AI v2', 'Red Teaming', 'PolicyEngine', 'NIS2'],
     url: `${MKDOCS_BASE_URL}/przewodnik/bezpieczenstwo-wirtualizacji-i-red-teaming/`,
   },
   {
     code: 'GUIDE-06',
+    title: 'Tutorial Argo CD, Helm i GitOps na k3d',
+    subtitle: 'Krok po kroku na CachyOS, Fedorze i Ubuntu/WSL2: 3-węzłowy klaster w 15 s, Argo CD, Gitea/Ghost przez Helm i Traefik Ingress.',
+    tags: ['Argo CD', 'k3d', 'Helm', 'GitOps'],
+    url: `${MKDOCS_BASE_URL}/przewodnik/gitops-argo-cd-k3d/`,
+  },
+  {
+    code: 'GUIDE-07',
+    title: 'Najczęstsze Problemy Studentów (Troubleshooting)',
+    subtitle: 'Sprawdzone rozwiązania z review: pełna partycja /var (Docker data-root), bezpieczne porty Ollama, idempotentne Ansible i higiena GitHuba.',
+    tags: ['Troubleshooting', 'Docker', 'Ansible', 'GitHub PR'],
+    url: `${MKDOCS_BASE_URL}/przewodnik/rozwiazywanie-problemow-studentow/`,
+  },
+  {
+    code: 'GUIDE-08',
     title: 'Kompendium Technologii i Pakiet Startowy',
     subtitle: 'Wymagania sprzętowe, wybór dystrybucji (Debian/Ubuntu vs AlmaLinux/Fedora) i zestaw minimalny na 1. zajęcia.',
     tags: ['Linux', 'WSL2', 'VirtualBox', 'Git'],
@@ -593,7 +607,7 @@ export const AUDIT_VERDICT = {
   warnings: 5,
   critical: 0,
   auditId: 'security_audit_20261012_071105',
-  version: 'v0.9.5-rc',
+  version: 'SecOps AI Agent v2.2+ · 304 testy',
 };
 
 export const HARDENING_ACTIONS = [
@@ -628,6 +642,10 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     q: 'Dlaczego w materiałach pokazujecie zarówno Ubuntu/Debiana, jak i AlmaLinux/Fedorę?',
     a: 'W realnej pracy inżyniera DevOps spotkasz dwie główne rodziny Linuksa: rodzinę Debian/Ubuntu (pakiety .deb, apt) oraz rodzinę korporacyjną Red Hat / RHEL (AlmaLinux, Rocky, Fedora — pakiety .rpm, dnf, domyślny SELinux i firewalld). Na start wybierasz jedną, ale pokazujemy różnice w obu światach, bo daje to ogromną przewagę zawodową.',
+  },
+  {
+    q: 'Utknąłem z pustym repozytorium, kończy mi się miejsce na /var przy Dockerze albo nie wiem jak robić Pull Requesty — gdzie szukać pomocy?',
+    a: 'W Bazie Wiedzy dodaliśmy osobny przewodnik „Najczęstsze Problemy Studentów (Troubleshooting)” zebrany wprost z naszych code review: znajdziesz tam m.in. przeniesienie Docker data-root z małej partycji /var, bezpieczne bindowanie portów (127.0.0.1 dla Ollamy), idempotentne moduły Ansible oraz zasady pracy przez branch i Pull Request (bez odpowiadania mailem na powiadomienia GitHuba).',
   },
 ];
 

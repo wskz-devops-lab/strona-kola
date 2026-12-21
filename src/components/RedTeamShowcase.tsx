@@ -29,13 +29,16 @@ export default function RedTeamShowcase() {
             <p className="section-title">// pakiet audytu red teaming</p>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold text-ink tracking-tight">
-            5 filarów bezpieczeństwa infrastruktury
+            SecOps AI Agent v2 i 5 filarów bezpieczeństwa
           </h2>
           <p className="mt-4 text-ink-soft max-w-3xl leading-relaxed">
-            Zautomatyzowany zestaw testów (
-            <span className="font-mono text-violet font-semibold">security_redteam_audit.py</span>)
-            weryfikuje odporność środowiska Proxmox VE i OpenNebula przed wpuszczeniem studentów: od
-            ucieczki z kontenera po higienę danych RODO.
+            Rozwijana w kole platforma{' '}
+            <span className="font-mono text-violet font-semibold">SecOps AI Agent v2</span>{' '}
+            (konsola Textual TUI, zawór bezpieczeństwa <span className="font-mono">PolicyEngine</span>,
+            kaskada narzędzi Kali Web/Enterprise, mapowanie NIS2 / OWASP / CIS v8 / ISO 27001 /
+            PCI-DSS / MITRE ATT&amp;CK i lokalne modele LLM) oraz dedykowany skrypt{' '}
+            <span className="font-mono text-violet font-semibold">security_redteam_audit.py</span>{' '}
+            weryfikujący 5 filarów izolacji Proxmox VE i OpenNebula przed wpuszczeniem studentów.
           </p>
         </motion.div>
 
@@ -62,14 +65,24 @@ export default function RedTeamShowcase() {
               <ShieldCheck size={16} /> {AUDIT_VERDICT.critical} CRITICAL
             </span>
           </div>
-          <a
-            href="https://github.com/wskz-devops-lab/pakiet-red-teaming"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-violet hover:underline"
-          >
-            Kod audytu na GitHubie <ArrowUpRight size={14} />
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://wskz-devops-lab.github.io/materialy-dydaktyczne/projekty/projekt-16-red-teaming-i-audyt-bezpieczenstwa/"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-cyanic hover:underline"
+            >
+              Dokumentacja Projektu 16 <ArrowUpRight size={14} />
+            </a>
+            <a
+              href="https://github.com/wskz-devops-lab/pakiet-red-teaming"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-violet hover:underline"
+            >
+              Kod audytu na GitHubie <ArrowUpRight size={14} />
+            </a>
+          </div>
         </motion.div>
 
         <div className="grid lg:grid-cols-[330px_1fr] gap-6">
