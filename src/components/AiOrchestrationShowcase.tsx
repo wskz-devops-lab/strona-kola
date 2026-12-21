@@ -31,51 +31,51 @@ const TABS: TabDef[] = [
 
 const CLOUD_SKILLS = [
   {
+    name: 'Antigravity: Orchestrator + Neon / Carbon / Hydrogen',
+    desc: 'Tryb dwumodelowy (planer Neon/Carbon + szybki wykonawca Hydrogen), poziomy myślenia oraz komendy /plan, /boost, /teamwork i /goal.',
+  },
+  {
+    name: 'Claude Code: /, /reload-skills i /skill-doctor',
+    desc: 'Skille w ~/.claude/skills/ i ~/.agents/skills/ wywoływane przez /nazwa-skilla, szybkie przeładowanie i diagnostyka bez restartu.',
+  },
+  {
     name: 'design-taste-frontend (tasteskill 2.5.1)',
-    desc: 'Anti-slop frontend skill — wymusza autorski design bez szablonowego wyglądu „AI-made” i weryfikuje efekt w realnej przeglądarce.',
+    desc: 'Pilnuje autorskiego projektu strony bez szablonowego wyglądu generatorów AI i weryfikuje efekt w prawdziwej przeglądarce.',
   },
   {
-    name: 'no-ai-slop & humanizer',
-    desc: 'Usuwają sztuczne kontrasty, napuszone wstępy i typowe naleciałości tekstów z LLM — proza brzmi naturalnie.',
+    name: 'no-ai-slop, humanizer & unlazy / GSD',
+    desc: 'Usuwają typowe naleciałości tekstów z LLM oraz wymuszają dowiezienie pełnego rozwiązania od planu po testy.',
   },
   {
-    name: 'unlazy / GSD (Get Shit Done)',
-    desc: 'Dyscyplina dowożenia pełnych zmian od planu po testy, zamiast zostawiania stubów i komentarzy TODO.',
+    name: 'agent-browser, playwright-cli & mcp-builder',
+    desc: 'Sterowanie prawdziwą przeglądarką (testy E2E, zrzuty ekranu, konsola) oraz budowanie własnych serwerów MCP w Pythonie/TS.',
   },
   {
-    name: 'agent-browser & playwright-cli',
-    desc: 'Sterowanie prawdziwą przeglądarką z poziomu agenta: klikanie, formularze, zrzuty ekranu, audyt DOM i testy E2E.',
-  },
-  {
-    name: 'find-skills, mcp-builder & auditkit',
-    desc: 'Odkrywanie gotowych skilli, budowanie własnych serwerów MCP (Python/TS) oraz przekrojowy audyt jakości repozytorium.',
-  },
-  {
-    name: 'Pakiet SEO / GEO & image-to-code (Claude)',
-    desc: 'Blisko 30 skilli SEO/GEO (seo-audit, seo-geo pod wyszukiwarki AI, seo-schema, seo-technical) oraz zamiana makiet w kod.',
+    name: 'Pakiet SEO / GEO, image-to-code & auditkit',
+    desc: 'Blisko 30 skilli SEO/GEO (seo-audit, seo-geo pod wyszukiwarki AI, seo-schema, seo-technical) oraz szybki audyt repozytorium.',
   },
 ];
 
 const MCP_CONNECTORS = [
   {
-    name: 'Voice Studio MCP',
-    tag: 'PROJEKT KOŁA / TTS',
-    desc: 'Lokalny serwer MCP do syntezy mowy, lektora i podcastów — świetny pomysł na autorski projekt studencki.',
+    name: 'davinci.ai MCP',
+    tag: 'FOTO / WIDEO / AUDIO',
+    desc: 'Zdalny serwer mcp.davinci.ai łączący 50-80 modeli (Flux, Kling, Veo, audio) bezpośrednio z czatem Claude / Codex.',
   },
   {
-    name: 'DaVinci Resolve MCP',
-    tag: 'WIDEO',
-    desc: 'Automatyzacja montażu, cięcia osi czasu, napisów i znaczników bezpośrednio z promptu agenta.',
+    name: 'DaVinci Resolve Studio MCP',
+    tag: 'MONTAŻ WIDEO',
+    desc: 'Lokalne API montażowe (Studio 18+): układanie osi czasu, Media Pool, cięcie ciszy i znaczniki prosto z agenta.',
   },
   {
-    name: 'ElevenLabs MCP',
-    tag: 'AUDIO',
-    desc: 'Chmurowa synteza głosu, klonowanie barwy i generowanie efektów dźwiękowych z poziomu narzędzi agenta.',
+    name: 'Voice Studio & ElevenLabs MCP',
+    tag: 'TTS / PROJEKT KOŁA',
+    desc: 'Lokalny serwer Voice Studio (świetny projekt studencki) oraz chmurowe ElevenLabs do lektora i efektów audio.',
   },
   {
-    name: 'ComfyUI MCP + Pinokio',
-    tag: 'GRAFIKA / GPU',
-    desc: 'Uruchamianie lokalnych grafów generowania obrazu i wideo (Flux/SDXL/Wan) na własnym GPU oraz 1-klikowe launchery.',
+    name: 'ComfyUI & Context7 MCP',
+    tag: 'GPU / DOCS',
+    desc: 'Lokalne grafy generowania na własnym GPU (comfy-mcp + Pinokio) oraz aktualna dokumentacja bibliotek przez Context7.',
   },
 ];
 
