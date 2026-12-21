@@ -128,6 +128,12 @@ export default function Navbar() {
           >
             05.Red Team
           </a>
+          <a
+            href="#ai-warsztat"
+            className="px-2.5 py-1.5 rounded-lg text-ink-soft hover:text-cyanic hover:bg-surface transition-colors"
+          >
+            06.Warsztat AI
+          </a>
         </nav>
 
         {/* Akcje prawe + Przełącznik motywu */}

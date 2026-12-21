@@ -6,6 +6,7 @@ import ProjectsGrid from './components/ProjectsGrid';
 import VdiShowcase from './components/VdiShowcase';
 import LabGallerySection from './components/LabGallerySection';
 import RedTeamShowcase from './components/RedTeamShowcase';
+import AiOrchestrationShowcase from './components/AiOrchestrationShowcase';
 import RecruitmentAndFaq from './components/RecruitmentAndFaq';
 import Footer from './components/Footer';
 
@@ -21,6 +22,7 @@ export default function App() {
         <VdiShowcase />
         <LabGallerySection />
         <RedTeamShowcase />
+        <AiOrchestrationShowcase />
         <RecruitmentAndFaq />
       </main>
       <Footer />
