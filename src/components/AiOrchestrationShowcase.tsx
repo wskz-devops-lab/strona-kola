@@ -25,7 +25,7 @@ interface TabDef {
 const TABS: TabDef[] = [
   { id: 'cloud', code: '01', label: 'Chmura & Skille', icon: Cloud, accent: 'text-cyanic' },
   { id: 'mcp-science', code: '02', label: 'MCP & Nauka', icon: Plug, accent: 'text-violet' },
-  { id: 'local-roo', code: '03', label: 'Lokalny Roo Code', icon: Cpu, accent: 'text-neon' },
+  { id: 'local-roo', code: '03', label: 'Lokalny Zoo Code', icon: Cpu, accent: 'text-neon' },
   { id: 'rules', code: '04', label: 'Pliki Sterujące', icon: FileCode2, accent: 'text-amber' },
 ];
 
@@ -89,28 +89,28 @@ const SCIENCE_SKILLS = [
 const ROO_MODES = [
   {
     mode: 'Orchestrator',
-    role: 'Dzieli złożony cel na etapy (Boomerang Tasks) i pilnuje całości bez przepełniania kontekstu.',
+    role: 'Dzieli złożony cel na etapy, koordynuje równoległe podzadania (parent/child) i izoluje okna kontekstu.',
   },
   {
-    mode: 'Architect',
-    role: 'Projektuje architekturę i plan zmian (tylko odczyt — nie psuje plików podczas planowania).',
+    mode: 'Architect / Code / Debug',
+    role: 'Wyspecjalizowane tryby z własnymi profilami modeli (np. mocny model do planu, lokalna Ollama do kodu).',
   },
   {
-    mode: 'Code',
-    role: 'Realizuje konkretne podzadanie w świeżym, czystym oknie kontekstu (może działać na lokalnym Ollama/vLLM).',
+    mode: 'Semble Codebase',
+    role: 'Semantyczne indeksowanie i wyszukiwanie w repozytorium (z lokalnym Qdrantem) bez ręcznego wklejania plików.',
   },
   {
-    mode: 'Debug / Ask',
-    role: 'Uruchamia testy, analizuje logi i usuwa regresje, zwracając Orchestratorowi zwięzły raport.',
+    mode: 'Destructive Command Guard',
+    role: 'Bezpiecznik DCG chroniący terminal podczas dłuższych sesji autonomicznych przed ryzykownymi komendami.',
   },
 ];
 
 const RULES_FILES = [
-  { file: 'AGENTS.md', tool: 'Otwarty standard', role: 'Uniwersalna konstytucja repozytorium: komendy testów, architektura i twarde zakazy.' },
+  { file: 'AGENTS.md', tool: 'Otwarty standard', role: 'Uniwersalna instrukcja repozytorium: komendy testów, architektura i twarde zasady bezpieczeństwa.' },
   { file: 'CLAUDE.md', tool: 'Claude Code', role: 'Pamięć projektu i zasady pracy czytane automatycznie na starcie sesji Claude.' },
   { file: 'GEMINI.md / .agents/rules/', tool: 'Antigravity / Gemini', role: 'Reguły projektu oraz globalne preferencje stylu i bezpieczeństwa.' },
-  { file: '.roorules / .roomodes', tool: 'Roo Code (VS Code)', role: 'Reguły globalne/per-tryb i definicje własnych ról (np. DevSecOps Reviewer).' },
-  { file: '.agents/skills/*/SKILL.md', tool: 'Skille (YAML + MD)', role: 'Reużywalne procedury ładowane automatycznie, gdy zadanie pasuje do opisu.' },
+  { file: 'Zoo Code Rules & Modes', tool: 'Zoo Code (VS Code)', role: 'Reguły workspace (w tym AGENTS.md), granice dostępu multi-root oraz własne tryby robocze.' },
+  { file: '.agents/skills/*/SKILL.md', tool: 'Skille (YAML + MD)', role: 'Reużywalne procedury ładowane na żądanie (progressive disclosure), gdy zadanie pasuje do opisu.' },
 ];
 
 export default function AiOrchestrationShowcase() {
@@ -140,7 +140,7 @@ export default function AiOrchestrationShowcase() {
               <span className="text-ink font-semibold">wariancie chmurowym</span> (Claude Code,
               Antigravity, skille jakościowe, naukowe i MCP) oraz{' '}
               <span className="text-ink font-semibold">lokalnym</span> (VS Code +{' '}
-              <span className="font-mono text-neon">Roo Code Orchestrator</span> + Ollama/vLLM) z
+              <span className="font-mono text-neon">Zoo Code Orchestrator</span> + Ollama/vLLM) z
               wykorzystaniem plików sterujących <span className="font-mono">AGENTS.md</span>.
             </p>
           </div>
@@ -258,17 +258,18 @@ export default function AiOrchestrationShowcase() {
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                   <h3 className="text-lg font-bold text-ink flex items-center gap-2">
-                    <Cpu size={16} className="text-neon" /> Wariant lokalny: VS Code + Roo Code (tryb Orchestrator)
+                    <Cpu size={16} className="text-neon" /> Wariant lokalny: VS Code + Zoo Code (tryb Orchestrator)
                   </h3>
                   <span className="mono-badge text-neon border-neon/30">
-                    OLLAMA / vLLM / LM STUDIO + HYBRYDA API
+                    ZOOCODEORGANIZATION.ZOO-CODE · OLLAMA / vLLM / LM STUDIO
                   </span>
                 </div>
                 <p className="text-sm text-ink-soft mb-5 max-w-4xl leading-relaxed">
-                  Tryb <span className="font-mono text-neon font-semibold">Orchestrator</span>{' '}
-                  (<em>Boomerang Tasks</em>) eliminuje gubienie kontekstu przy długich sesjach:
-                  rozbija zadanie na wyspecjalizowane podzadania z czystym oknem kontekstu i pozwala
-                  łączyć mocny model planujący z szybkim lokalnym modelem do edycji kodu.
+                  Aktywnie rozwijany <span className="font-mono text-neon font-semibold">Zoo Code</span>{' '}
+                  (kontynuacja społecznościowa starszego Roo Code) łączy tryb{' '}
+                  <span className="font-mono text-neon font-semibold">Orchestrator</span> z równoległą
+                  koordynacją podzadań, semantycznym wyszukiwaniem kodu (Semble + Qdrant) i ochroną
+                  terminala (Destructive Command Guard).
                 </p>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                   {ROO_MODES.map((m) => (

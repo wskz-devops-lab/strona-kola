@@ -322,9 +322,9 @@ export const ENGINEERING_GUIDES: EngineeringGuide[] = [
   },
   {
     code: 'BONUS-AI',
-    title: 'Warsztat Inżyniera AI: Skille, MCP, Roo Code i AGENTS.md',
-    subtitle: 'Wariant chmurowy (Claude, Antigravity, skille naukowe i SEO, konektory MCP) oraz lokalny Roo Code Orchestrator w VS Code.',
-    tags: ['AI Skills', 'MCP', 'Roo Code', 'AGENTS.md'],
+    title: 'Warsztat Inżyniera AI: Skille, MCP, Zoo Code i AGENTS.md',
+    subtitle: 'Wariant chmurowy (Claude, Antigravity, skille naukowe i SEO, konektory MCP) oraz lokalny Zoo Code Orchestrator w VS Code.',
+    tags: ['AI Skills', 'MCP', 'Zoo Code', 'AGENTS.md'],
     url: `${MKDOCS_BASE_URL}/przewodnik/ai-skille-orkiestracja-i-mcp/`,
   },
 ];
